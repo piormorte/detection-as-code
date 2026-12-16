@@ -14,10 +14,9 @@ logsource:
   product: windows
 detection:
   selection:
-    TargetObject|contains:
-      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\'
-      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\'
-      - '\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run\'
+    # One substring covers Run, RunOnce and the WOW6432Node copies, with or without the value name at the end
+    # (Sysmon puts the value name in TargetObject, Defender XDR keeps it in a separate field).
+    TargetObject|contains: '\Microsoft\Windows\CurrentVersion\Run'
   filter_optional_program_files:
     Image|startswith:
       - 'C:\Program Files\'

@@ -34,4 +34,4 @@ Image="*\\schtasks.exe" (CommandLine="* -create *" OR CommandLine="* /create *" 
 (Image="*\\vssadmin.exe" CommandLine="*delete*" CommandLine="*shadows*") OR (Image="*\\wmic.exe" CommandLine="*shadowcopy*" CommandLine="*delete*")
 
 // Value Written to a Run or RunOnce Registry Key  (rules/windows/registry_set/registry_set_win_run_key.yml)
-(TargetObject IN ("*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\*", "*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\*", "*\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\*")) NOT (Image IN ("C:\\Program Files\\*", "C:\\Program Files (x86)\\*"))
+TargetObject="*\\Microsoft\\Windows\\CurrentVersion\\Run*" NOT (Image IN ("C:\\Program Files\\*", "C:\\Program Files (x86)\\*"))

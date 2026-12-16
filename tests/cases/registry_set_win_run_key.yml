@@ -7,7 +7,16 @@ match:
     TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\Updater
     Details: C:\Users\Public\update.exe
     Image: C:\Windows\System32\wscript.exe
+  - description: 32-bit program on 64-bit Windows (WOW6432Node)
+    TargetObject: HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run\Helper
+    Image: C:\Users\Public\helper.exe
+  - description: key path only, as Defender XDR and Windows event 4657 report it
+    TargetObject: \REGISTRY\MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+    Image: C:\Windows\System32\reg.exe
 nomatch:
+  - description: Explorer RunMRU (history of the Run dialog, not autostart)
+    TargetObject: HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU\a
+    Image: C:\Windows\explorer.exe
   - description: installed program registering its own autostart
     TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\SecurityHealth
     Details: C:\Program Files\Windows Defender\MSASCuiL.exe

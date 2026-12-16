@@ -1,0 +1,6 @@
+# Separate environment for the KQL build (tools/build_kql.py).
+# pySigma-backend-kusto 1.0.1 (latest) still requires pySigma 1.x, while requirements.txt uses pySigma 2.x.
+pySigma==1.5.1
+pySigma-backend-kusto==1.0.1
+PyYAML==6.0.5
+pytest==9.2.0
