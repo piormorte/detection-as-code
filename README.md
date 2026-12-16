@@ -116,4 +116,4 @@ To use the rules in Splunk, copy [`dist/splunk/savedsearches.conf`](dist/splunk/
 
 ---
 
-Author: **Yuri Martins** · [LinkedIn](https://www.linkedin.com/in/yuri-martins-581500431/) · [GitHub](https://github.com/piormorte)
+Author: **Yuri Martins** · [LinkedIn](https://www.linkedin.com/in/yuri-martins-soc/) · [GitHub](https://github.com/piormorte)
