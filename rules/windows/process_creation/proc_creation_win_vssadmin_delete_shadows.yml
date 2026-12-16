@@ -1,0 +1,29 @@
+title: Shadow Copies Deleted With vssadmin or wmic
+id: 4e8b7044-ad70-4d84-af6a-d999e47a930e
+status: test
+description: Detects deletion of Volume Shadow Copies, a step most ransomware takes right before encrypting files so the victim cannot restore them.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  condition: 1 of selection_*
+falsepositives:
+  - Backup software or administrators cleaning up old shadow copies (rare, should be verified)
+level: high

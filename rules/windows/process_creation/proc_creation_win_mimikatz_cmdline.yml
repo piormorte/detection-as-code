@@ -1,0 +1,27 @@
+title: Mimikatz Command Line Keywords
+id: d4ce4c5f-8e23-4842-9eb1-da20e60a4f83
+status: test
+description: Detects Mimikatz module names on a command line, for example sekurlsa::logonpasswords, which dumps credentials from LSASS memory. Renaming the binary does not hide these keywords.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://attack.mitre.org/software/S0002/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains:
+      - 'sekurlsa::'
+      - 'lsadump::'
+      - 'kerberos::'
+      - 'privilege::debug'
+      - 'crypto::'
+  condition: selection
+falsepositives:
+  - Authorized penetration tests and red team exercises
+level: high

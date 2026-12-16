@@ -1,0 +1,32 @@
+title: File Downloaded With certutil.exe
+id: 31fcf82d-ff45-4442-b1b8-94efdbf3cb7b
+status: test
+description: Detects certutil.exe used to download a file from a URL. certutil is a signed Windows binary, so attackers use it to bring tools onto a host without a browser.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.stealth
+  - attack.t1218
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\certutil.exe'
+  selection_flag:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  condition: all of selection_*
+falsepositives:
+  - Very rare in normal administration; verify the URL and the downloaded file
+level: medium

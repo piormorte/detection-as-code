@@ -1,0 +1,12 @@
+match:
+  - description: Security log cleared with wevtutil or the Event Viewer
+    EventID: 1102
+    Provider_Name: Microsoft-Windows-Eventlog
+    SubjectUserName: analyst
+nomatch:
+  - description: same ID from another provider
+    EventID: 1102
+    Provider_Name: Some-Other-Provider
+  - description: System log cleared (event 104) is a different event
+    EventID: 104
+    Provider_Name: Microsoft-Windows-Eventlog

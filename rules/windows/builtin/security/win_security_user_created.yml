@@ -1,0 +1,21 @@
+title: Local User Account Created (4720)
+id: 86d50b12-05da-4fd5-ac1f-b84bab6e4337
+status: test
+description: Detects Windows Security event 4720, written whenever a user account is created. It catches account creation by any tool, not only net.exe.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Accounts created by administrators or provisioning tools
+level: low

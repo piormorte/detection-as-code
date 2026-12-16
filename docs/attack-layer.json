@@ -1,0 +1,135 @@
+{
+  "name": "detection-as-code coverage",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0",
+    "attack": "20"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by the Sigma rules in github.com/piormorte/detection-as-code",
+  "filters": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 75,
+      "color": "#f7a07a",
+      "comment": "Mimikatz Command Line Keywords",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "score": 75,
+      "color": "#f7a07a",
+      "comment": "SAM, SYSTEM or SECURITY Hive Saved With reg.exe",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "PowerShell Launched With an Encoded Command",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 25,
+      "color": "#cce3fd",
+      "comment": "Scheduled Task Created With schtasks.exe",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "PowerShell Download Cradle in a Script Block; PowerShell Launched With an Encoded Command",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "Account Added to the Local Administrators Group (4732)",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "File Downloaded With certutil.exe; PowerShell Download Cradle in a Script Block",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "Local User Account Created (4720); Local User Account Created With net.exe",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1218",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "File Downloaded With certutil.exe",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 75,
+      "color": "#f7a07a",
+      "comment": "Shadow Copies Deleted With vssadmin or wmic",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 50,
+      "color": "#f9dca4",
+      "comment": "Value Written to a Run or RunOnce Registry Key",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.005",
+      "score": 75,
+      "color": "#f7a07a",
+      "comment": "Security Event Log Cleared (1102)",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#cce3fd",
+      "#e8574d"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "highest rule level: low",
+      "color": "#cce3fd"
+    },
+    {
+      "label": "highest rule level: medium",
+      "color": "#f9dca4"
+    },
+    {
+      "label": "highest rule level: high",
+      "color": "#f7a07a"
+    }
+  ]
+}

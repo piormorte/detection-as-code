@@ -1,0 +1,28 @@
+title: Scheduled Task Created With schtasks.exe
+id: e0c395c0-e3a4-47b1-ac22-55c2be5685f3
+status: test
+description: Detects a scheduled task being created from the command line by a user account. Scheduled tasks are a common way to keep access after a reboot.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|windash|contains: ' -create '
+  filter_main_system:
+    User|contains:
+      - 'AUTHORI'
+      - 'AUTORI'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - Software installers and updaters that register their own tasks
+  - Administrators creating maintenance tasks
+level: low

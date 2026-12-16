@@ -1,0 +1,11 @@
+match:
+  - description: renamed binary still shows the module name
+    Image: C:\Users\Public\svch0st.exe
+    CommandLine: svch0st.exe "privilege::debug" "sekurlsa::logonpasswords" exit
+  - description: DCSync module
+    Image: C:\Temp\m.exe
+    CommandLine: m.exe "lsadump::dcsync /domain:corp.local /user:krbtgt"
+nomatch:
+  - description: text with double colons that is not a module
+    Image: C:\Program Files\App\app.exe
+    CommandLine: app.exe --log-level=std::debug

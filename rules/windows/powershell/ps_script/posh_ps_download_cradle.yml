@@ -1,0 +1,36 @@
+title: PowerShell Download Cradle in a Script Block
+id: dd20f814-447f-4048-82b2-ebb6c98e1c54
+status: test
+description: |
+  Detects a script block that downloads content from the network and runs it in memory,
+  for example IEX (New-Object Net.WebClient).DownloadString(...). Needs Script Block Logging (event 4104).
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1105/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: windows
+  category: ps_script
+  definition: 'Requires Script Block Logging to be enabled'
+detection:
+  selection_exec:
+    ScriptBlockText|contains:
+      - 'IEX'
+      - 'Invoke-Expression'
+  selection_download:
+    ScriptBlockText|contains:
+      - '.DownloadString('
+      - '.DownloadData('
+      - 'Net.WebClient'
+      - 'Invoke-WebRequest'
+      - 'Invoke-RestMethod'
+  condition: all of selection_*
+falsepositives:
+  - Installers that bootstrap themselves from the internet (for example package managers)
+level: medium

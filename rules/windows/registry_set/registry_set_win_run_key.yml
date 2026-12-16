@@ -1,0 +1,28 @@
+title: Value Written to a Run or RunOnce Registry Key
+id: 2c94b02d-b748-4a33-b3d5-c2b42e00e28a
+status: test
+description: Detects a value written under a Run or RunOnce key. Programs listed there start every time a user logs on, which makes these keys a classic persistence spot.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\'
+      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - '\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run\'
+  filter_optional_program_files:
+    Image|startswith:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+  condition: selection and not 1 of filter_optional_*
+falsepositives:
+  - Legitimate software that starts at logon and is installed outside Program Files
+level: medium

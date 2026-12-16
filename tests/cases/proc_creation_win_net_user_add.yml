@@ -1,0 +1,14 @@
+match:
+  - description: lab simulation (net user /add is logged as net1.exe)
+    Image: C:\Windows\System32\net1.exe
+    CommandLine: C:\Windows\system32\net1 user DetLabUser Xy9secret /add /active:no
+  - description: net.exe
+    Image: C:\Windows\System32\net.exe
+    CommandLine: net user support2 Winter2026 /add
+nomatch:
+  - description: listing users (discovery, not creation)
+    Image: C:\Windows\System32\net.exe
+    CommandLine: net user
+  - description: deleting a user
+    Image: C:\Windows\System32\net.exe
+    CommandLine: net user olduser /delete

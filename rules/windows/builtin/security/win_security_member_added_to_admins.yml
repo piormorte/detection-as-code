@@ -1,0 +1,23 @@
+title: Account Added to the Local Administrators Group (4732)
+id: 720d864c-951b-4b41-9edf-3866d2c68347
+status: test
+description: Detects an account added to the built-in Administrators group (SID S-1-5-32-544). The SID is used instead of the group name, so the rule also works on non-English Windows.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Planned changes by administrators (check the change ticket)
+level: medium

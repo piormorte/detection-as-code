@@ -1,0 +1,12 @@
+match:
+  - description: lab simulation (DetLabUser)
+    EventID: 4720
+    TargetUserName: DetLabUser
+    SubjectUserName: analyst
+nomatch:
+  - description: user account changed, not created
+    EventID: 4738
+    TargetUserName: DetLabUser
+  - description: successful logon
+    EventID: 4624
+    TargetUserName: analyst

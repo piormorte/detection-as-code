@@ -1,0 +1,22 @@
+title: Security Event Log Cleared (1102)
+id: c7d09b53-b42c-48fa-8234-8d58bb690e88
+status: test
+description: Detects event 1102, written when the Security log is cleared. Attackers clear logs to remove evidence; it is rarely done in normal operation.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+    Provider_Name: 'Microsoft-Windows-Eventlog'
+  condition: selection
+falsepositives:
+  - Administrators clearing logs during troubleshooting (should be documented)
+level: high

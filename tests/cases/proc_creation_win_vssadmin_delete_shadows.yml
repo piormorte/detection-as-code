@@ -1,0 +1,14 @@
+match:
+  - description: classic ransomware command
+    Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin.exe Delete Shadows /All /Quiet
+  - description: wmic variant
+    Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: wmic shadowcopy delete /nointeractive
+nomatch:
+  - description: listing shadow copies
+    Image: C:\Windows\System32\vssadmin.exe
+    CommandLine: vssadmin list shadows
+  - description: wmic used for something else
+    Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: wmic process where name="notepad.exe" delete

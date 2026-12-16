@@ -1,0 +1,22 @@
+# Each case file lists events that MUST trigger the rule and events that must NOT.
+match:
+  - description: lab simulation (simulate.ps1, T1059.001)
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAGgAaQAnAA==
+    ParentImage: C:\Windows\explorer.exe
+  - description: short flag with a slash, PowerShell 7
+    Image: C:\Program Files\PowerShell\7\pwsh.exe
+    CommandLine: pwsh.exe /enc SQBFAFgA
+  - description: -ec abbreviation, upper case
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\POWERSHELL.EXE
+    CommandLine: POWERSHELL -W HIDDEN -EC SQBFAFgA
+nomatch:
+  - description: normal script run
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -ExecutionPolicy Bypass -File C:\scripts\backup.ps1
+  - description: -ExecutionPolicy must not be mistaken for -e
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    CommandLine: powershell.exe -ExecutionPolicy RemoteSigned -Command Get-Date
+  - description: other binary with the same flag
+    Image: C:\Tools\encoder.exe
+    CommandLine: encoder.exe -enc input.txt

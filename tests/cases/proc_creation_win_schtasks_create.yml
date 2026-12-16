@@ -1,0 +1,22 @@
+match:
+  - description: lab simulation (task DetLab-Test)
+    Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks.exe /create /tn DetLab-Test /tr "cmd.exe /c echo test" /sc onlogon /f
+    User: DESKTOP-LAB\analyst
+  - description: dash form
+    Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks -create -tn Updater -tr C:\Users\Public\u.exe -sc minute -mo 5
+    User: CORP\jdoe
+nomatch:
+  - description: created by SYSTEM (English Windows)
+    Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks.exe /create /tn GoogleUpdate /xml C:\Windows\Temp\task.xml
+    User: NT AUTHORITY\SYSTEM
+  - description: created by SYSTEM (Portuguese Windows)
+    Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks.exe /create /tn OneDriveUpdate /xml C:\Windows\Temp\task.xml
+    User: AUTORIDADE NT\SISTEMA
+  - description: only listing tasks
+    Image: C:\Windows\System32\schtasks.exe
+    CommandLine: schtasks.exe /query /fo LIST
+    User: CORP\jdoe

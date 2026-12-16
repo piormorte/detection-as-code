@@ -1,0 +1,17 @@
+match:
+  - description: lab simulation (HKCU Run value DetLabTest)
+    TargetObject: HKU\S-1-5-21-1111111111-2222222222-3333333333-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\DetLabTest
+    Details: C:\Windows\System32\notepad.exe
+    Image: C:\Windows\System32\reg.exe
+  - description: RunOnce written by a script host
+    TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\Updater
+    Details: C:\Users\Public\update.exe
+    Image: C:\Windows\System32\wscript.exe
+nomatch:
+  - description: installed program registering its own autostart
+    TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\SecurityHealth
+    Details: C:\Program Files\Windows Defender\MSASCuiL.exe
+    Image: C:\Program Files\Windows Defender\MsMpEng.exe
+  - description: unrelated key
+    TargetObject: HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs\.txt
+    Image: C:\Windows\explorer.exe

@@ -1,0 +1,26 @@
+title: Local User Account Created With net.exe
+id: 5afc66f5-4fe1-4f39-835a-3a10cd64f798
+status: test
+description: Detects "net user <name> /add", which creates a local account. Attackers create accounts to keep access to a host.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Yuri Martins
+date: 2026-12-16
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains|all:
+      - ' user '
+      - ' /add'
+  condition: selection
+falsepositives:
+  - Helpdesk and administrators creating accounts by hand
+level: medium

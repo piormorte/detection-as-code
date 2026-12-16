@@ -1,0 +1,39 @@
+name: detection CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate, test and build rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+
+      - name: Lint rules (Sigma spec, ATT&CK tags, best practices)
+        run: sigma check --fail-on-issues rules/
+
+      - name: Unit tests (true positives, false positives, metadata, evaluator)
+        run: python -m pytest -v
+
+      - name: Convert to Splunk SPL
+        run: sigma convert -t splunk -p splunk_windows rules/
+
+      - name: Generated files are up to date
+        run: python tools/build.py --check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splunk-savedsearches
+          path: dist/splunk/
