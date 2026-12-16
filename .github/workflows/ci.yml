@@ -33,7 +33,7 @@ jobs:
       - name: Generated files are up to date
         run: python tools/build.py --check
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: splunk-savedsearches
           path: dist/splunk/
@@ -57,7 +57,7 @@ jobs:
       - name: Generated KQL is up to date
         run: python tools/build_kql.py --check
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: kql-queries
           path: dist/kql/
